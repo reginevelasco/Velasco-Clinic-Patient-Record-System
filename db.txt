@@ -1,0 +1,58 @@
+erDiagram
+    PATIENTS ||--o{ APPOINTMENTS : books
+    PATIENTS ||--o{ MEDICAL_RECORDS : has
+    DOCTORS ||--o{ APPOINTMENTS : accepts
+    DOCTORS ||--o{ MEDICAL_RECORDS : writes
+    APPOINTMENTS ||--|| MEDICAL_RECORDS : results_in
+    APPOINTMENTS ||--|| BILLING : generates
+    MEDICAL_RECORDS ||--o{ PRESCRIPTIONS : contains
+
+    PATIENTS {
+        int patient_id PK
+        string first_name
+        string last_name
+        date dob
+        string phone
+        string email
+    }
+
+    DOCTORS {
+        int doctor_id PK
+        string first_name
+        string last_name
+        string specialization
+        string license_number
+    }
+
+    APPOINTMENTS {
+        int appointment_id PK
+        int patient_id FK
+        int doctor_id FK
+        datetime appointment_datetime
+        string status
+    }
+
+    MEDICAL_RECORDS {
+        int record_id PK
+        int appointment_id FK
+        int patient_id FK
+        int doctor_id FK
+        string diagnosis
+        string vitals
+        text notes
+    }
+
+    PRESCRIPTIONS {
+        int prescription_id PK
+        int record_id FK
+        string medication_name
+        string dosage
+        string frequency
+    }
+
+    BILLING {
+        int invoice_id PK
+        int appointment_id FK
+        decimal total_amount
+        string status
+    }
